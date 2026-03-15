@@ -1,0 +1,61 @@
+sudo apt install nginx -y
+cd /etc/nginx/sites-available/
+--- no HTTPS
+sudo vim api
+server {
+    listen 80;
+    server_name test.caribbean-uat.styl.solutions;
+
+    location / {
+        proxy_pass http://localhost:3000;
+    }
+}
+
+Link file /etc/nginx/sites-available/ to /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/api /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx
+
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d test.caribbean-uat.styl.solutions -d www.phanpeak-api.vr2.space
+
+---
+server {
+    server_name test.caribbean-uat.styl.solutions;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    listen 443 ssl;
+    ssl_certificate /etc/letsencrypt/live/test.caribbean-uat.styl.solutions/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/test.caribbean-uat.styl.solutions/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+}
+----
+
+sudo certbot renew --dry-run
+sudo systemctl reload nginx
+sudo ufw status
+sudo ufw allow 443
+
+sudo vim fe
+---
+server {
+    listen 8080;
+    server_name test-fe.caribbean-uat.styl.solutions;
+
+    location / {
+        proxy_pass http://localhost:8080;
+    }
+}
+
+sudo ln -s /etc/nginx/sites-available/fe /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx

@@ -1,0 +1,48 @@
+IP 14.225.198.74
+Username root
+Password 6bvjRsWI7GC4fuXYGvt1
+Port SSH 22
+
+ssh  root@14.225.198.74
+
+
+---
+nohup npm run dev >fe.log 2>&1 &
+nohup npm run start:dev >be.log 2>&1 &
+
+psql -h 127.0.0.1 -U admin -d gym_prod -p 5432
+\l
+\c
+\dt 
+
+psql -h 127.0.0.1 -U admin -p 5432 -d gym_prod < schema.sql
+ALTER USER admin WITH PASSWORD 'P@ssW0rd12345';
+
+
+sql -h 127.0.0.1 -p 5432 -U admin -d gym_dev
+sql -h localhost -p 5432 -U admin -d gym_dev
+
+
+sudo apt install nginx -y
+cd /etc/nginx/sites-available/
+--- no HTTPS
+sudo vim api
+server {
+    listen 80;
+    server_name vps.holetex.com;
+
+    location / {
+        proxy_pass http://localhost:4000;
+    }
+}
+
+Link file /etc/nginx/sites-available/ to /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/api /etc/nginx/sites-enabled/
+sudo nginx -t
+
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d phanpeak-api.vr2.space -d www.phanpeak-api.vr2.space
+sudo certbot renew --dry-run
+sudo systemctl reload nginx
+sudo ufw status
+sudo ufw allow 443

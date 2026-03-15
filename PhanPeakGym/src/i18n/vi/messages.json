@@ -1,0 +1,12 @@
+{
+  "CLIENT_NOT_FOUND": "Không tìm thấy khách hàng",
+  "EMAIL_ALREADY_EXISTS": "Email đã tồn tại",
+  "PHONE_ALREADY_EXISTS": "Số điện thoại đã tồn tại",
+  "PERSONAL_TRAINER_NOT_FOUND": "Không tìm thấy huấn luyện viên",
+  "INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng",
+  "UNAUTHORIZED_ACCESS": "Không có quyền truy cập",
+  "INSUFFICIENT_PERMISSIONS": "Bạn không có quyền truy cập tài nguyên này",
+  "INVALID_REFRESH_TOKEN": "Refresh token không hợp lệ",
+  "REFRESH_TOKEN_EXPIRED": "Refresh token đã hết hạn"
+}
+

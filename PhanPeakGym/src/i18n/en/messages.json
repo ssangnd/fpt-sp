@@ -1,0 +1,12 @@
+{
+  "CLIENT_NOT_FOUND": "Client not found",
+  "EMAIL_ALREADY_EXISTS": "Email already exists",
+  "PHONE_ALREADY_EXISTS": "Phone number already exists",
+  "PERSONAL_TRAINER_NOT_FOUND": "Personal trainer not found",
+  "INVALID_CREDENTIALS": "Invalid email or password",
+  "UNAUTHORIZED_ACCESS": "Unauthorized access",
+  "INSUFFICIENT_PERMISSIONS": "You do not have permission to access this resource",
+  "INVALID_REFRESH_TOKEN": "Invalid refresh token",
+  "REFRESH_TOKEN_EXPIRED": "Refresh token has expired"
+}
+
